@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+# Для model_api.py (определение уровня) и translate_api.py (перевод NLLB):
+torch
+transformers
+numpy
+sentencepiece   # токенизатор NLLB
+protobuf        # нужен transformers при загрузке токенизатора NLLB
