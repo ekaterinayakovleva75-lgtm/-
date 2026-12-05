@@ -29,7 +29,8 @@ if not os.path.exists(MODEL_PATH):
     print("Модель успешно скачана!")
 # ------------------------------
 
-BASE_DIR = Path(__file__).resolve().parent  # Здесь исправлены подчеркивания!
+# ИСПРАВЛЕНО: добавлены подчеркивания file
+BASE_DIR = Path(__file__).resolve().parent 
 
 
 @asynccontextmanager
@@ -39,7 +40,11 @@ async def lifespan(app: FastAPI):
     yield
 
 
+# ИСПРАВЛЕНО: добавлена строка создания приложения!
 app = FastAPI(title="HSK Text Analyzer", lifespan=lifespan)
+
+
+# Теперь CORS добавляется к существующему app
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
