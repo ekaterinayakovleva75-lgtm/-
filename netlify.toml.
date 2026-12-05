@@ -1,7 +1,7 @@
 [build]
+  publish = "static"
   functions = "netlify/functions"
 
-# Правило для функции-прокси
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api-proxy/:splat"
