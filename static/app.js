@@ -1,3 +1,4 @@
+const API_URL = "https://woqgifms-fastapi-chinese-analyzer.apps-6.websson.cloud";
 // ======== Находим элементы ========
 const form = document.querySelector("#analyze-form");
 const input = document.querySelector("#text-input");
@@ -158,15 +159,17 @@ const run = (text) => {
     updateButton();
   };
 
-  postJson("/api/analyze", text).then((r) => {
-    if (r.error) setResultState("error", r.error);
-    else setResultState("done", r.data);
-  }).finally(finish);
+// Было: postJson("/api/analyze", text)
+postJson(`${API_URL}/api/analyze`, text).then((r) => {
+  if (r.error) setResultState("error", r.error);
+  else setResultState("done", r.data);
+}).finally(finish);
 
-  postJson("/api/translate", text).then((r) => {
-    if (r.error) setTranslationState("error", r.error);
-    else setTranslationState("done", r.data);
-  }).finally(finish);
+// Было: postJson("/api/translate", text)
+postJson(`${API_URL}/api/translate`, text).then((r) => {
+  if (r.error) setTranslationState("error", r.error);
+  else setTranslationState("done", r.data);
+}).finally(finish);
 };
 
 form.addEventListener("submit", (event) => {
