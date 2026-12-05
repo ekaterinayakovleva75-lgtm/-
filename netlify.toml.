@@ -1,6 +1,9 @@
+[build]
+  functions = "netlify/functions"
+
+# Правило для функции-прокси
 [[redirects]]
   from = "/api/*"
-  to = "https://woqgifms-fastapi-chinese-analyzer.apps-6.websson.cloud/:splat"
+  to = "/.netlify/functions/api-proxy/:splat"
   status = 200
   force = true
-  headers = {Access-Control-Allow-Origin = "*", Access-Control-Allow-Headers = "*", Access-Control-Allow-Methods = "*"}
