@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 import os
 import requests
 import threading
@@ -39,7 +40,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="HSK Text Analyzer", lifespan=lifespan)
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.exception_handler(ApiError)
 async def api_error_handler(request: Request, exc: ApiError):
